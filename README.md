@@ -1,6 +1,6 @@
 # Amazon Display Toggle
 
-Amazon.co.jp のトップページおよび商品ページで、配送先に関する指定表示要素を一時的に非表示にする Chrome 拡張機能です。ツールバーの拡張機能ボタンから ON / OFF を切り替えられます。
+Amazon.co.jp のトップページおよび商品ページで、配送先に関する指定表示要素を一時的に非表示にする Chrome / Vivaldi 向け拡張機能です。ツールバーの拡張機能ボタンから ON / OFF を切り替えられます。
 
 **注意:** この拡張機能は、Amazon上の個人情報すべてを検出・保護するものではありません。現在のスタイルシートに指定された要素だけを隠します。注文履歴、アカウント情報、カート、購入手続き画面など、対象外のページ・要素には効果がありません。また、ページ構成の変更によって対象要素が表示されたり、セレクターが一致しなくなったりする場合があります。
 
@@ -22,21 +22,24 @@ Amazon.co.jp のトップページおよび商品ページで、配送先に関�
 
 Amazon側のHTML変更や地域・アカウント・画面表示の違いにより、これらのセレクターが常に存在するとは限りません。
 
-## インストール（開発者向け読み込み）
+## インストール
 
 1. このリポジトリを ZIP でダウンロードし、展開します（または Git で clone します）。
-2. Chrome で `chrome://extensions` を開きます。
-3. 右上の「デベロッパー モード」を ON にします。
-4. 「パッケージ化されていない拡張機能を読み込む」を選択します。
+2. 使用するブラウザーの拡張機能管理ページを開きます。
+   - Chrome: `chrome://extensions`
+   - Vivaldi: `vivaldi://extensions`
+3. 「デベロッパー モード」を ON にします。
+4. 「パッケージ化されていない拡張機能を読み込む」（英語 UI: **Load unpacked**）を選択します。
 5. `manifest.json` が入っているプロジェクトフォルダーを選択します。
 6. Amazon.co.jp を再読み込みし、拡張機能のポップアップから ON / OFF を切り替えます。
 
-## 対応範囲
+## 対応範囲・動作確認
 
 - 対象サイト: `amazon.co.jp` / `www.amazon.co.jp`
 - 対象ページ: トップページおよび一般的な商品詳細ページ
 - 拡張機能形式: Chrome Extension Manifest V3
-- Microsoft EdgeなどChromium系ブラウザーでも、拡張機能の互換性に応じて動作する可能性があります（未検証）。
+- **Vivaldi: 動作確認済み**
+- Chrome: Manifest V3対応ブラウザー向けに作成していますが、このプロジェクトでは動作確認を行っていません。
 
 ## 権限とデータの扱い
 
@@ -55,6 +58,7 @@ Amazon側のHTML変更や地域・アカウント・画面表示の違いによ�
 ├── popup.html
 ├── popup.css
 ├── popup.js
+├── LICENSE
 └── icons/
     ├── icon16.png
     ├── icon32.png
@@ -68,13 +72,13 @@ Amazon側のHTML変更や地域・アカウント・画面表示の違いによ�
 
 ## ライセンス
 
-このリポジトリには、現時点でオープンソースライセンスを含めていません。ライセンスが追加されるまでは、第三者による再配布・改変・商用利用などの許諾は明示されていないものとして扱ってください。
+このプロジェクトは [MIT License](LICENSE) の下で公開されています。個人利用・商用利用、改変、再配布を含め、ライセンス条件に従って自由に利用できます。再配布する場合は、著作権表示とライセンス文を保持してください。
 
 ---
 
 ## English
 
-A small Chrome extension that toggles the visibility of selected delivery-address-related elements on the Amazon.co.jp home page and product pages.
+A small Chrome / Vivaldi extension that toggles the visibility of selected delivery-address-related elements on the Amazon.co.jp home page and product pages.
 
 Use the extension popup to switch the feature ON or OFF. The setting is stored locally with `chrome.storage.local`.
 
@@ -83,11 +87,21 @@ Use the extension popup to switch the feature ON or OFF. The setting is stored l
 ### Installation
 
 1. Download and extract this repository (or clone it with Git).
-2. Open `chrome://extensions` in Chrome.
+2. Open the extensions management page:
+   - Chrome: `chrome://extensions`
+   - Vivaldi: `vivaldi://extensions`
 3. Enable **Developer mode**.
 4. Click **Load unpacked**.
 5. Select the folder containing `manifest.json`.
 6. Reload Amazon.co.jp and toggle the extension from its popup.
+
+### Compatibility and testing
+
+- Supported site: `amazon.co.jp` / `www.amazon.co.jp`
+- Supported pages: home page and standard product detail pages
+- Extension format: Chrome Extension Manifest V3
+- **Vivaldi: tested and confirmed working**
+- Chrome: built for Manifest V3-compatible browsers, but not tested in this project.
 
 ### Permissions and privacy
 
@@ -95,4 +109,4 @@ The extension requests only the `storage` permission. The reviewed source code s
 
 ### License
 
-No open-source license is included at this time. Reuse permissions have not been explicitly granted.
+This project is released under the [MIT License](LICENSE). You may use, modify, and redistribute it, including for commercial purposes, subject to the license terms. Keep the copyright and license notice when redistributing.
