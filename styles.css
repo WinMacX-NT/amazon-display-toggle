@@ -1,0 +1,5 @@
+/* ホームと商品ページの配送先表示。購入手続き画面では適用しません。 */
+html.adt-enabled :is(#glow-ingress-block, #contextualIngressPt, #deliveryBlockAddress),
+html.adt-enabled :is(#glow-ingress-block, #contextualIngressPt, #deliveryBlockAddress) * {
+  visibility: hidden !important;
+}
